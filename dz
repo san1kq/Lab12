@@ -1,0 +1,64 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <locale.h>
+
+#define MAX 10
+
+typedef struct {
+    int chip;     // номер чипа / код животного
+    int species;  // код вида (1 - кот, 2 - собака)
+    int breed;    // код породы
+    float age;    // возраст
+    float weight; // масса (кг)
+} Pet;
+
+int writefile(char* fname, Pet* pets, int size) {
+    FILE* out;
+    if ((out = fopen(fname, "wt")) == NULL) {
+        printf("Ошибка открытия файла для записи\n");
+        return 0;
+    }
+
+    for (int i = 0; i < size; i++) {
+        fprintf(out, "Чип:%d ; Вид:%d ; Порода:%d ; Возраст:%.1f ; Масса:%.2f\n",
+            pets[i].chip,
+            pets[i].species,
+            pets[i].breed,
+            pets[i].age,
+            pets[i].weight);
+    }
+
+    fclose(out);
+    return 1;
+}
+
+int main() {
+    setlocale(LC_CTYPE, "Rus");
+
+    Pet pets[MAX];
+    int n;
+    char fname[] = "pets.txt";
+
+    printf("Введите количество животных (1-%d): ", MAX);
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++) {
+        printf("\nЖивотное %d:\n", i + 1);
+        printf("Номер чипа: ");
+        scanf("%d", &pets[i].chip);
+        printf("Вид (1 - кот, 2 - собака): ");
+        scanf("%d", &pets[i].species);
+        printf("Код породы: ");
+        scanf("%d", &pets[i].breed);
+        printf("Возраст: ");
+        scanf("%f", &pets[i].age);
+        printf("Масса (кг): ");
+        scanf("%f", &pets[i].weight);
+    }
+
+    if (writefile(fname, pets, n)) {
+        printf("\nДанные успешно записаны в файл %s\n", fname);
+    }
+
+    return 0;
+}
